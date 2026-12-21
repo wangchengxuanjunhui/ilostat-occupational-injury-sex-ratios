@@ -1,0 +1,1007 @@
+{
+  "meta": {
+    "project": "ILOSTAT fatal vs non-fatal occupational injury sex ratios — stage 3 figures",
+    "generated": "2026-12-18",
+    "script": "C:\\Users\\ThinkBook\\Desktop\\MyAIWork\\论文流水线\\阶段3-ILOSTAT\\figures\\make_figures.py",
+    "software": "Python 3.14.7; matplotlib 3.11.2; numpy 2.5.3; pandas 3.1.1; Pillow 12.3.0",
+    "output_format": "600 dpi PNG + 600 dpi RGB TIFF (LZW lossless); white background",
+    "input_dir": "C:\\Users\\ThinkBook\\Desktop\\MyAIWork\\论文流水线\\阶段2-ILOSTAT",
+    "input_sha256": {
+      "模型结果.json": "72da3800155a3af0175fba89977cdddafa20622e5bab9140ed0d6256d1a707ab",
+      "稳健性补充结果.json": "3261806b535f48b9b483e6dd3a372b551e674fbee09846ad212c72355119eb13",
+      "counts_stage2.json": "2efd283d72a95f16820595146c7f32b2c0f320163315c0a1b607bce54ee60004",
+      "analysis_dataset.csv": "1f47282fecbc65a98c29ec5824ec2160bb0f3c99342aa345cf70a9ee28a46d5d"
+    },
+    "note": "All plotted numbers are read from stage-2 verified JSON outputs or computed directly from analysis_dataset.csv; country-level geometric means were cross-checked against H3_country_heterogeneity."
+  },
+  "figures": {
+    "figure1": {
+      "png": "Figure1.png",
+      "tif": "Figure1.tif",
+      "pixels": [
+        4320,
+        5160
+      ],
+      "dpi_png": [
+        599.9988,
+        599.9988
+      ],
+      "dpi_tif": [
+        600.0,
+        600.0
+      ],
+      "png_bytes": 1286207,
+      "tif_bytes": 2516446,
+      "title": "Sample flow and reporting-coverage decomposition",
+      "size_in": [
+        7.2,
+        8.6
+      ],
+      "data_sources": [
+        "阶段2-ILOSTAT/counts_stage2.json",
+        "阶段2-ILOSTAT/模型结果.json",
+        "阶段2-ILOSTAT/analysis_dataset.csv"
+      ],
+      "fields": [
+        "panel.base_joint",
+        "panel.excluded_total",
+        "panel.excluded_by_rule",
+        "panel.analytic_panel",
+        "panel.main_double_reported",
+        "panel.double_compensated_only",
+        "panel.sens_explicit_reported_or_compensated",
+        "samples.main_double_reported",
+        "samples.main_paired_2010_2025",
+        "samples.main_raw_positive_only",
+        "samples.double_compensated",
+        "samples.wide_explicit_repcomp",
+        "samples.analytic_all_coverage",
+        "samples.incl_EX4_double_reported",
+        "sources.files",
+        "reconciliation.by_outcome",
+        "coding_distributions.analytic_panel.coverage_pair",
+        "zero_handling.fatal_zero_patterns_main",
+        "H1_paired.main",
+        "H1_paired.main_raw_positive_only",
+        "H1_paired.main_incl_both_zero",
+        "H1_paired.main_2010_2025"
+      ],
+      "sample_n": {
+        "base_joint": [
+          692,
+          70
+        ],
+        "excluded": [
+          7,
+          5
+        ],
+        "analytic_panel": [
+          685,
+          69
+        ],
+        "double_reported": [
+          513,
+          52
+        ],
+        "primary_paired": [
+          503,
+          50
+        ]
+      },
+      "derivation_notes": {
+        "retain_EX4_double_reported": "Screened = analysis_dataset rows with sens_incl_EX4==True & double_reported==True: main double-Reported 513/52 plus the two EX4 rows Czechia 2010 and Slovakia 2008 = 515 country-years / 52 countries. Paired-valid under model.py paired_mask = 505 country-years / 50 countries. This narrow Retain-EX4 branch is NOT the all-coverage panel.sens_incl_EX4 field.",
+        "paired_valid_rule": "~both_zero_fatal & ~both_zero_nonfatal & ratio_fatal.notna() & ratio_nonfatal.notna() (identical to model.py paired_mask). Wide explicit Reported/Compensated: 629/60 screened -> 618/58 paired (10 fatal both-zero + 1 non-fatal both-zero excluded); all-coverage analytic panel: 685/69 -> 671/67 paired (13 fatal both-zero + 1 non-fatal both-zero excluded).",
+        "verification": "At generation time every sample size displayed in Figure 1 is asserted against a fresh recomputation from analysis_dataset.csv and against 模型结果.json samples / H1_paired; generation aborts if any count disagrees."
+      },
+      "plotted_values": {
+        "base_joint": [
+          692,
+          70
+        ],
+        "excluded_total": [
+          7,
+          5
+        ],
+        "analytic_panel": [
+          685,
+          69
+        ],
+        "double_reported": [
+          513,
+          52
+        ],
+        "primary_paired": [
+          503,
+          50
+        ],
+        "double_compensated": [
+          112,
+          16
+        ],
+        "wide_explicit": [
+          629,
+          60,
+          618,
+          58
+        ],
+        "all_coverage_paired": [
+          671,
+          67
+        ],
+        "incl_EX4": [
+          515,
+          52,
+          505,
+          50
+        ],
+        "raw_positive_only": [
+          489,
+          47
+        ],
+        "incl_both_zero": [
+          513,
+          52
+        ],
+        "main_2010_2025": [
+          298,
+          47
+        ],
+        "coverage_pair_analytic": {
+          "Reported+Reported": 513,
+          "Compensated+Compensated": 112,
+          "Unspecified_both": 36,
+          "Mixed": 22,
+          "Other_explicit": 2
+        },
+        "zero_patterns_main": {
+          "none": 489,
+          "female_zero": 14,
+          "both_zero": 10
+        },
+        "recon_exact": {
+          "fatal": [
+            154,
+            692
+          ],
+          "nonfatal": [
+            443,
+            692
+          ],
+          "missing_work": 118
+        },
+        "source_files": {
+          "INJ_FATL_SEX_MIG_NB_A": {
+            "rows": 9176,
+            "countries": 153
+          },
+          "INJ_NFTL_SEX_MIG_NB_A": {
+            "rows": 10095,
+            "countries": 152
+          },
+          "INJ_WORK_SEX_MIG_NB_A": {
+            "rows": 4867,
+            "countries": 121
+          },
+          "INJ_FATL_SEX_MIG_RT_A": {
+            "rows": 5033,
+            "countries": 131
+          },
+          "INJ_NFTL_SEX_MIG_RT_A": {
+            "rows": 4932,
+            "countries": 126
+          }
+        },
+        "geom_mean_ror": 5.520152211044125,
+        "geom_mean_ror_ci": [
+          4.714090933891108,
+          6.464041712479877
+        ],
+        "median_ror": 5.650754816647669
+      }
+    },
+    "figure2": {
+      "png": "Figure2.png",
+      "tif": "Figure2.tif",
+      "pixels": [
+        4320,
+        2280
+      ],
+      "dpi_png": [
+        599.9988,
+        599.9988
+      ],
+      "dpi_tif": [
+        600.0,
+        600.0
+      ],
+      "png_bytes": 687447,
+      "tif_bytes": 914124,
+      "title": "Paired distribution of fatal and non-fatal sex ratios in the same country-year",
+      "size_in": [
+        7.2,
+        3.8
+      ],
+      "data_sources": [
+        "阶段2-ILOSTAT/analysis_dataset.csv",
+        "阶段2-ILOSTAT/模型结果.json"
+      ],
+      "fields": [
+        "analysis_dataset.csv: main_double_reported==True & both_zero_fatal!=True; ratio_fatal; ratio_nonfatal; ratio_of_ratios; zero_pattern_fatal",
+        "模型结果.json: H1_paired.main"
+      ],
+      "sample_n": {
+        "country_years": 503,
+        "countries": 50
+      },
+      "plotted_values": {
+        "n_above_identity": 491,
+        "n_below_identity": 12,
+        "n_zero_corrected_fatal": 14,
+        "fatal_sex_ratio_range": [
+          1.0,
+          241.0
+        ],
+        "nonfatal_sex_ratio_range": [
+          0.4892053284336243,
+          36.25
+        ],
+        "ror_range": [
+          0.19842312746386334,
+          114.59141204223769
+        ],
+        "geometric_mean_ror": 5.520152211044125,
+        "geometric_mean_ror_ci": [
+          4.714090933891108,
+          6.464041712479877
+        ],
+        "median_ror": 5.650754816647669,
+        "q1_ror": 3.6862362132352944,
+        "q3_ror": 8.617191587273892,
+        "pct_fatal_gt_nonfatal": 97.61431411530815
+      }
+    },
+    "figure3": {
+      "png": "Figure3.png",
+      "tif": "Figure3.tif",
+      "pixels": [
+        4320,
+        5880
+      ],
+      "dpi_png": [
+        599.9988,
+        599.9988
+      ],
+      "dpi_tif": [
+        600.0,
+        600.0
+      ],
+      "png_bytes": 1065264,
+      "tif_bytes": 1510112,
+      "title": "Cross-country heterogeneity in country-mean fatal and non-fatal sex ratios",
+      "size_in": [
+        7.2,
+        9.8
+      ],
+      "data_sources": [
+        "阶段2-ILOSTAT/analysis_dataset.csv",
+        "阶段2-ILOSTAT/模型结果.json"
+      ],
+      "fields": [
+        "analysis_dataset.csv: main_double_reported==True & both_zero_fatal!=True; country; year; ratio_fatal; ratio_nonfatal; ratio_of_ratios; log_ratio_of_ratios",
+        "模型结果.json: H3_country_heterogeneity; H1_paired.main"
+      ],
+      "sample_n": {
+        "countries": 50,
+        "country_years": 503
+      },
+      "derivation": "Per-country geometric means computed as exp(mean(ln ratio)) across the 503 primary paired country-years; cross-checked against H3_country_heterogeneity (min/max/median/correlation all reproduce).",
+      "display_label_map": {
+        "United Kingdom of Great Britain and Northern Ireland": "United Kingdom",
+        "United States of America": "United States",
+        "Saint Vincent and the Grenadines": "St Vincent & Grenadines",
+        "Russian Federation": "Russian Federation",
+        "Republic of Moldova": "Republic of Moldova",
+        "Macau, China": "Macau, China"
+      },
+      "plotted_values": {
+        "pearson_r_log": -0.05431501706146896,
+        "pearson_p": 0.7079372868456749,
+        "spearman_rho": 0.10290516206482593,
+        "spearman_p": 0.47699976222200124,
+        "fe_r2_log_ror": 0.510136896215758,
+        "countries": [
+          {
+            "country": "Israel",
+            "display": "Israel",
+            "n_years": 1,
+            "year_min": 2020,
+            "year_max": 2020,
+            "geo_mean_fatal": 56.199999999999974,
+            "geo_mean_nonfatal": 1.9854965082609435,
+            "geo_mean_ror": 28.30526257093469
+          },
+          {
+            "country": "Poland",
+            "display": "Poland",
+            "n_years": 5,
+            "year_min": 2011,
+            "year_max": 2024,
+            "geo_mean_fatal": 18.940823923527088,
+            "geo_mean_nonfatal": 1.35247482481724,
+            "geo_mean_ror": 14.00456672166638
+          },
+          {
+            "country": "Croatia",
+            "display": "Croatia",
+            "n_years": 4,
+            "year_min": 2012,
+            "year_max": 2016,
+            "geo_mean_fatal": 20.419569171676798,
+            "geo_mean_nonfatal": 1.6808092055261612,
+            "geo_mean_ror": 12.148653817780968
+          },
+          {
+            "country": "Ireland",
+            "display": "Ireland",
+            "n_years": 2,
+            "year_min": 2000,
+            "year_max": 2002,
+            "geo_mean_fatal": 20.642458940521383,
+            "geo_mean_nonfatal": 1.872066043757806,
+            "geo_mean_ror": 11.026565547380844
+          },
+          {
+            "country": "Denmark",
+            "display": "Denmark",
+            "n_years": 9,
+            "year_min": 1994,
+            "year_max": 2025,
+            "geo_mean_fatal": 12.384234310312868,
+            "geo_mean_nonfatal": 1.1633631661110964,
+            "geo_mean_ror": 10.645200631296436
+          },
+          {
+            "country": "Belgium",
+            "display": "Belgium",
+            "n_years": 9,
+            "year_min": 2009,
+            "year_max": 2024,
+            "geo_mean_fatal": 21.302622700831467,
+            "geo_mean_nonfatal": 2.0452740642322462,
+            "geo_mean_ror": 10.415534560072771
+          },
+          {
+            "country": "Argentina",
+            "display": "Argentina",
+            "n_years": 14,
+            "year_min": 2011,
+            "year_max": 2025,
+            "geo_mean_fatal": 23.553599190632614,
+            "geo_mean_nonfatal": 2.5832301275026754,
+            "geo_mean_ror": 9.117886532781712
+          },
+          {
+            "country": "Portugal",
+            "display": "Portugal",
+            "n_years": 14,
+            "year_min": 1999,
+            "year_max": 2024,
+            "geo_mean_fatal": 24.55781667885728,
+            "geo_mean_nonfatal": 2.6953692151500923,
+            "geo_mean_ror": 9.111114180878465
+          },
+          {
+            "country": "Lithuania",
+            "display": "Lithuania",
+            "n_years": 16,
+            "year_min": 1999,
+            "year_max": 2025,
+            "geo_mean_fatal": 21.314369307421217,
+            "geo_mean_nonfatal": 2.344934179248591,
+            "geo_mean_ror": 9.089538416916753
+          },
+          {
+            "country": "Spain",
+            "display": "Spain",
+            "n_years": 26,
+            "year_min": 1998,
+            "year_max": 2024,
+            "geo_mean_fatal": 20.8554729349563,
+            "geo_mean_nonfatal": 2.3528758528668288,
+            "geo_mean_ror": 8.863822079496984
+          },
+          {
+            "country": "Hungary",
+            "display": "Hungary",
+            "n_years": 21,
+            "year_min": 2001,
+            "year_max": 2025,
+            "geo_mean_fatal": 15.014314651554468,
+            "geo_mean_nonfatal": 1.7279558697262827,
+            "geo_mean_ror": 8.689061401743324
+          },
+          {
+            "country": "Norway",
+            "display": "Norway",
+            "n_years": 1,
+            "year_min": 2013,
+            "year_max": 2013,
+            "geo_mean_fatal": 9.75757575757576,
+            "geo_mean_nonfatal": 1.1761307996479615,
+            "geo_mean_ror": 8.296335544053763
+          },
+          {
+            "country": "Brazil",
+            "display": "Brazil",
+            "n_years": 2,
+            "year_min": 2011,
+            "year_max": 2025,
+            "geo_mean_fatal": 13.95611211658489,
+            "geo_mean_nonfatal": 1.7759616291175286,
+            "geo_mean_ror": 7.8583410180543405
+          },
+          {
+            "country": "United States of America",
+            "display": "United States",
+            "n_years": 11,
+            "year_min": 2011,
+            "year_max": 2024,
+            "geo_mean_fatal": 9.16877725698923,
+            "geo_mean_nonfatal": 1.189716032871883,
+            "geo_mean_ror": 7.706693869508089
+          },
+          {
+            "country": "Sweden",
+            "display": "Sweden",
+            "n_years": 20,
+            "year_min": 1998,
+            "year_max": 2025,
+            "geo_mean_fatal": 9.629354641979312,
+            "geo_mean_nonfatal": 1.298462346649046,
+            "geo_mean_ror": 7.415967561038544
+          },
+          {
+            "country": "Republic of Moldova",
+            "display": "Republic of Moldova",
+            "n_years": 11,
+            "year_min": 2010,
+            "year_max": 2025,
+            "geo_mean_fatal": 18.669980480199328,
+            "geo_mean_nonfatal": 2.52090816818969,
+            "geo_mean_ror": 7.406053388135351
+          },
+          {
+            "country": "United Kingdom of Great Britain and Northern Ireland",
+            "display": "United Kingdom",
+            "n_years": 5,
+            "year_min": 2002,
+            "year_max": 2006,
+            "geo_mean_fatal": 18.15666823997716,
+            "geo_mean_nonfatal": 2.569351526763965,
+            "geo_mean_ror": 7.066634538266174
+          },
+          {
+            "country": "Czechia",
+            "display": "Czechia",
+            "n_years": 21,
+            "year_min": 1994,
+            "year_max": 2015,
+            "geo_mean_fatal": 18.27516089212125,
+            "geo_mean_nonfatal": 2.6178670302980107,
+            "geo_mean_ror": 6.980935502305041
+          },
+          {
+            "country": "Slovenia",
+            "display": "Slovenia",
+            "n_years": 7,
+            "year_min": 2009,
+            "year_max": 2024,
+            "geo_mean_fatal": 13.449574356892944,
+            "geo_mean_nonfatal": 2.050821095745426,
+            "geo_mean_ror": 6.558141217093505
+          },
+          {
+            "country": "Mexico",
+            "display": "Mexico",
+            "n_years": 23,
+            "year_min": 2002,
+            "year_max": 2025,
+            "geo_mean_fatal": 8.1281174865938,
+            "geo_mean_nonfatal": 1.2628044332902095,
+            "geo_mean_ror": 6.436560778786755
+          },
+          {
+            "country": "Slovakia",
+            "display": "Slovakia",
+            "n_years": 21,
+            "year_min": 1993,
+            "year_max": 2025,
+            "geo_mean_fatal": 15.281960498076947,
+            "geo_mean_nonfatal": 2.464193494945262,
+            "geo_mean_ror": 6.201607353247401
+          },
+          {
+            "country": "Türkiye",
+            "display": "Türkiye",
+            "n_years": 14,
+            "year_min": 2008,
+            "year_max": 2025,
+            "geo_mean_fatal": 16.58428870963404,
+            "geo_mean_nonfatal": 2.6877846956294507,
+            "geo_mean_ror": 6.170244490416736
+          },
+          {
+            "country": "Austria",
+            "display": "Austria",
+            "n_years": 14,
+            "year_min": 2004,
+            "year_max": 2025,
+            "geo_mean_fatal": 17.273757154277916,
+            "geo_mean_nonfatal": 2.855805332392637,
+            "geo_mean_ror": 6.048646579073969
+          },
+          {
+            "country": "Sri Lanka",
+            "display": "Sri Lanka",
+            "n_years": 11,
+            "year_min": 1999,
+            "year_max": 2023,
+            "geo_mean_fatal": 10.098499363731573,
+            "geo_mean_nonfatal": 1.7131359753394892,
+            "geo_mean_ror": 5.89474478914633
+          },
+          {
+            "country": "Belarus",
+            "display": "Belarus",
+            "n_years": 29,
+            "year_min": 1994,
+            "year_max": 2025,
+            "geo_mean_fatal": 16.616819546674837,
+            "geo_mean_nonfatal": 3.033109978879872,
+            "geo_mean_ror": 5.478475776473965
+          },
+          {
+            "country": "Greece",
+            "display": "Greece",
+            "n_years": 1,
+            "year_min": 2016,
+            "year_max": 2016,
+            "geo_mean_fatal": 11.23076923076923,
+            "geo_mean_nonfatal": 2.128536922015183,
+            "geo_mean_ror": 5.276285844333183
+          },
+          {
+            "country": "Macau, China",
+            "display": "Macau, China",
+            "n_years": 10,
+            "year_min": 2006,
+            "year_max": 2016,
+            "geo_mean_fatal": 5.592573509263783,
+            "geo_mean_nonfatal": 1.065373212393403,
+            "geo_mean_ror": 5.249403161451605
+          },
+          {
+            "country": "Nicaragua",
+            "display": "Nicaragua",
+            "n_years": 2,
+            "year_min": 2009,
+            "year_max": 2010,
+            "geo_mean_fatal": 8.080554506184718,
+            "geo_mean_nonfatal": 1.562902844849188,
+            "geo_mean_ror": 5.170221893712435
+          },
+          {
+            "country": "Russian Federation",
+            "display": "Russian Federation",
+            "n_years": 32,
+            "year_min": 1990,
+            "year_max": 2022,
+            "geo_mean_fatal": 11.46754066189777,
+            "geo_mean_nonfatal": 2.2396081501439045,
+            "geo_mean_ror": 5.120333510646015
+          },
+          {
+            "country": "Romania",
+            "display": "Romania",
+            "n_years": 5,
+            "year_min": 2011,
+            "year_max": 2025,
+            "geo_mean_fatal": 9.710782810674646,
+            "geo_mean_nonfatal": 1.9195517220172977,
+            "geo_mean_ror": 5.058880518452182
+          },
+          {
+            "country": "Latvia",
+            "display": "Latvia",
+            "n_years": 2,
+            "year_min": 2009,
+            "year_max": 2021,
+            "geo_mean_fatal": 10.242973062236382,
+            "geo_mean_nonfatal": 2.081440896307522,
+            "geo_mean_ror": 4.92109724585859
+          },
+          {
+            "country": "Bulgaria",
+            "display": "Bulgaria",
+            "n_years": 13,
+            "year_min": 2003,
+            "year_max": 2015,
+            "geo_mean_fatal": 10.612536769133866,
+            "geo_mean_nonfatal": 2.2958122164125747,
+            "geo_mean_ror": 4.622563070823344
+          },
+          {
+            "country": "Germany",
+            "display": "Germany",
+            "n_years": 5,
+            "year_min": 2021,
+            "year_max": 2025,
+            "geo_mean_fatal": 11.279567640870136,
+            "geo_mean_nonfatal": 2.4889762435010714,
+            "geo_mean_ror": 4.531810084697292
+          },
+          {
+            "country": "Finland",
+            "display": "Finland",
+            "n_years": 1,
+            "year_min": 2019,
+            "year_max": 2019,
+            "geo_mean_fatal": 7.920000000000001,
+            "geo_mean_nonfatal": 1.824410555916072,
+            "geo_mean_ror": 4.341128138245843
+          },
+          {
+            "country": "Cyprus",
+            "display": "Cyprus",
+            "n_years": 7,
+            "year_min": 2002,
+            "year_max": 2025,
+            "geo_mean_fatal": 11.602490396754352,
+            "geo_mean_nonfatal": 2.996836527237938,
+            "geo_mean_ror": 3.8715793441852804
+          },
+          {
+            "country": "Estonia",
+            "display": "Estonia",
+            "n_years": 5,
+            "year_min": 2020,
+            "year_max": 2025,
+            "geo_mean_fatal": 6.702233149709055,
+            "geo_mean_nonfatal": 1.8546804489169444,
+            "geo_mean_ror": 3.613686203260988
+          },
+          {
+            "country": "Kazakhstan",
+            "display": "Kazakhstan",
+            "n_years": 19,
+            "year_min": 1998,
+            "year_max": 2025,
+            "geo_mean_fatal": 13.125564825583979,
+            "geo_mean_nonfatal": 3.699787358603851,
+            "geo_mean_ror": 3.547653838824139
+          },
+          {
+            "country": "Bahrain",
+            "display": "Bahrain",
+            "n_years": 1,
+            "year_min": 2020,
+            "year_max": 2020,
+            "geo_mean_fatal": 6.999999999999999,
+            "geo_mean_nonfatal": 2.011017386813565,
+            "geo_mean_ror": 3.480825201164184
+          },
+          {
+            "country": "Ukraine",
+            "display": "Ukraine",
+            "n_years": 30,
+            "year_min": 1991,
+            "year_max": 2021,
+            "geo_mean_fatal": 12.693362880974766,
+            "geo_mean_nonfatal": 3.797350507703206,
+            "geo_mean_ror": 3.34268929223819
+          },
+          {
+            "country": "Malaysia",
+            "display": "Malaysia",
+            "n_years": 3,
+            "year_min": 2011,
+            "year_max": 2017,
+            "geo_mean_fatal": 12.363855899425669,
+            "geo_mean_nonfatal": 3.8288631886365385,
+            "geo_mean_ror": 3.229119268643404
+          },
+          {
+            "country": "Kyrgyzstan",
+            "display": "Kyrgyzstan",
+            "n_years": 3,
+            "year_min": 2007,
+            "year_max": 2015,
+            "geo_mean_fatal": 10.420191822772788,
+            "geo_mean_nonfatal": 3.5994537655026755,
+            "geo_mean_ror": 2.894936982561179
+          },
+          {
+            "country": "Uzbekistan",
+            "display": "Uzbekistan",
+            "n_years": 13,
+            "year_min": 2009,
+            "year_max": 2024,
+            "geo_mean_fatal": 9.912075009772634,
+            "geo_mean_nonfatal": 3.6747761157481973,
+            "geo_mean_ror": 2.697327591548933
+          },
+          {
+            "country": "Myanmar",
+            "display": "Myanmar",
+            "n_years": 12,
+            "year_min": 1999,
+            "year_max": 2018,
+            "geo_mean_fatal": 10.27026493669056,
+            "geo_mean_nonfatal": 4.136888774514075,
+            "geo_mean_ror": 2.4826060105754038
+          },
+          {
+            "country": "Egypt",
+            "display": "Egypt",
+            "n_years": 3,
+            "year_min": 2011,
+            "year_max": 2014,
+            "geo_mean_fatal": 3.2952525369643673,
+            "geo_mean_nonfatal": 1.3621342337500426,
+            "geo_mean_ror": 2.419183407418171
+          },
+          {
+            "country": "Luxembourg",
+            "display": "Luxembourg",
+            "n_years": 2,
+            "year_min": 2021,
+            "year_max": 2025,
+            "geo_mean_fatal": 3.3564601686862012,
+            "geo_mean_nonfatal": 1.567696157440749,
+            "geo_mean_ror": 2.1410144770435586
+          },
+          {
+            "country": "Mauritius",
+            "display": "Mauritius",
+            "n_years": 3,
+            "year_min": 2008,
+            "year_max": 2025,
+            "geo_mean_fatal": 4.746534868919005,
+            "geo_mean_nonfatal": 2.839060192679237,
+            "geo_mean_ror": 1.6718683461373443
+          },
+          {
+            "country": "Zimbabwe",
+            "display": "Zimbabwe",
+            "n_years": 4,
+            "year_min": 2005,
+            "year_max": 2022,
+            "geo_mean_fatal": 6.8949920164630605,
+            "geo_mean_nonfatal": 4.400619350454256,
+            "geo_mean_ror": 1.566823091788505
+          },
+          {
+            "country": "Azerbaijan",
+            "display": "Azerbaijan",
+            "n_years": 13,
+            "year_min": 2003,
+            "year_max": 2025,
+            "geo_mean_fatal": 8.33761166139542,
+            "geo_mean_nonfatal": 6.019577451721296,
+            "geo_mean_ror": 1.3850825457875422
+          },
+          {
+            "country": "Saint Vincent and the Grenadines",
+            "display": "St Vincent & Grenadines",
+            "n_years": 1,
+            "year_min": 2008,
+            "year_max": 2008,
+            "geo_mean_fatal": 3.0000000000000004,
+            "geo_mean_nonfatal": 5.099394785847299,
+            "geo_mean_ror": 0.588305107956361
+          },
+          {
+            "country": "Armenia",
+            "display": "Armenia",
+            "n_years": 2,
+            "year_min": 2013,
+            "year_max": 2025,
+            "geo_mean_fatal": 6.7082039324993685,
+            "geo_mean_nonfatal": 18.824189754251755,
+            "geo_mean_ror": 0.356360832528487
+          }
+        ]
+      }
+    },
+    "figure4": {
+      "png": "Figure4.png",
+      "tif": "Figure4.tif",
+      "pixels": [
+        4320,
+        4680
+      ],
+      "dpi_png": [
+        599.9988,
+        599.9988
+      ],
+      "dpi_tif": [
+        600.0,
+        600.0
+      ],
+      "png_bytes": 861312,
+      "tif_bytes": 1344190,
+      "title": "Sensitivity analyses: geometric mean RoR and Model A2 differential annual trend",
+      "size_in": [
+        7.2,
+        7.8
+      ],
+      "data_sources": [
+        "阶段2-ILOSTAT/模型结果.json",
+        "阶段2-ILOSTAT/稳健性补充结果.json"
+      ],
+      "fields": [
+        "模型结果.json: H1_paired.{main, main_raw_positive_only, main_incl_both_zero, main_incl_EX4, wide_explicit_repcomp, analytic_all, main_2010_2025}; H2_model_A.main.A2.terms.fatal:year_c; H2_model_A.sensitivity.*.A2.terms.fatal:year_c",
+        "稳健性补充结果.json: H1_same_denominator_and_reference_group.{same_explicit_denominator, same_explicit_reference_group, both_same_explicit_denominator_and_refgroup}; A2_minimum_years_countries.{at_least_3_years, at_least_5_years}.A2.terms.fatal_x_year_c"
+      ],
+      "sample_n": {
+        "primary_paired_country_years": 503,
+        "primary_countries": 50
+      },
+      "plotted_values": {
+        "panel_A_RoR": [
+          {
+            "label": "Main, double-Reported (503/50)",
+            "geometric_mean_ror": 5.520152211044125,
+            "ci_low": 4.714090933891108,
+            "ci_high": 6.464041712479877,
+            "n_pairs": 503,
+            "n_countries": 50
+          },
+          {
+            "label": "Same explicit denominator (214/27)",
+            "geometric_mean_ror": 4.9294585199324565,
+            "ci_low": 4.067853717489475,
+            "ci_high": 5.973558290766525,
+            "n_pairs": 214,
+            "n_countries": 27
+          },
+          {
+            "label": "Same explicit reference group (189/32)",
+            "geometric_mean_ror": 6.385624561108362,
+            "ci_low": 5.345193941616229,
+            "ci_high": 7.628572785349832,
+            "n_pairs": 189,
+            "n_countries": 32
+          },
+          {
+            "label": "Same denom. & reference group (27/8)",
+            "geometric_mean_ror": 4.645973956501431,
+            "ci_low": 3.2373227367580895,
+            "ci_high": 6.667569395971073,
+            "n_pairs": 27,
+            "n_countries": 8
+          },
+          {
+            "label": "Raw-positive only (489/47)",
+            "geometric_mean_ror": 5.477786135032183,
+            "ci_low": 4.685261520899649,
+            "ci_high": 6.404368423683879,
+            "n_pairs": 489,
+            "n_countries": 47
+          },
+          {
+            "label": "Include both-zero as ratio 1 (513/52)",
+            "geometric_mean_ror": 5.21932409525707,
+            "ci_low": 4.3697791952632725,
+            "ci_high": 6.234032154498778,
+            "n_pairs": 513,
+            "n_countries": 52
+          },
+          {
+            "label": "Retain EX4 (505/50)",
+            "geometric_mean_ror": 5.470856983031528,
+            "ci_low": 4.680648690027209,
+            "ci_high": 6.39447181595909,
+            "n_pairs": 505,
+            "n_countries": 50
+          },
+          {
+            "label": "Wide explicit Reported/Compensated (618/58)",
+            "geometric_mean_ror": 5.499613907282536,
+            "ci_low": 4.780372444815983,
+            "ci_high": 6.327070427739396,
+            "n_pairs": 618,
+            "n_countries": 58
+          },
+          {
+            "label": "All-coverage analytic panel (671/67)",
+            "geometric_mean_ror": 5.450830848217075,
+            "ci_low": 4.762430679924486,
+            "ci_high": 6.2387379329468775,
+            "n_pairs": 671,
+            "n_countries": 67
+          },
+          {
+            "label": "Main, 2010–2025 (298/47)",
+            "geometric_mean_ror": 6.050676241429359,
+            "ci_low": 5.068425888232902,
+            "ci_high": 7.223284661929223,
+            "n_pairs": 298,
+            "n_countries": 47
+          }
+        ],
+        "panel_B_beta": [
+          {
+            "label": "Main, 1990–2025 (503/50)",
+            "beta": 0.014199610929098782,
+            "ci_low": 0.0035073507161619034,
+            "ci_high": 0.02489187114203566,
+            "p": 0.010294424332910597
+          },
+          {
+            "label": "Raw-positive only (489/47)",
+            "beta": 0.013746819741958053,
+            "ci_low": 0.0029862637657413916,
+            "ci_high": 0.024507375718174712,
+            "p": 0.013423005578003338
+          },
+          {
+            "label": "Include both-zero as ratio 1 (513/52)",
+            "beta": 0.020170249613093584,
+            "ci_low": 0.005862141736681963,
+            "ci_high": 0.0344783574895052,
+            "p": 0.006640117757107811
+          },
+          {
+            "label": "Retain EX4 (505/50)",
+            "beta": 0.014447295281914246,
+            "ci_low": 0.0038136707859790404,
+            "ci_high": 0.02508091977784945,
+            "p": 0.008767817890830427
+          },
+          {
+            "label": "Wide explicit Reported/Compensated (618/58)",
+            "beta": 0.01400830893805555,
+            "ci_low": 0.0035019887835811506,
+            "ci_high": 0.024514629092529952,
+            "p": 0.009867319101996355
+          },
+          {
+            "label": "All-coverage analytic panel (671/67)",
+            "beta": 0.01136159614942544,
+            "ci_low": 0.0013588798628248067,
+            "ci_high": 0.021364312436026073,
+            "p": 0.02662081389058673
+          },
+          {
+            "label": "Countries with ≥3 years (485/38)",
+            "beta": 0.01612890241145922,
+            "ci_low": 0.0055224555772980695,
+            "ci_high": 0.026735349245620373,
+            "p": 0.003879357773123336
+          },
+          {
+            "label": "Countries with ≥5 years (465/32)",
+            "beta": 0.016092582407601468,
+            "ci_low": 0.005132301161780185,
+            "ci_high": 0.02705286365342275,
+            "p": 0.005362372660492441
+          },
+          {
+            "label": "Main, 2010–2025 (298/47); P = 0.273",
+            "beta": 0.011310558130150918,
+            "ci_low": -0.00920003990236184,
+            "ci_high": 0.03182115616266368,
+            "p": 0.27276368450742056
+          }
+        ],
+        "reference_lines": {
+          "A_unit": 1.0,
+          "A_pooled_geom_mean": 5.520152211044125,
+          "B_zero": 0.0,
+          "B_main_beta": 0.014199610929098782
+        }
+      }
+    }
+  }
+}
