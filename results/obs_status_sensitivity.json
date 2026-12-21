@@ -1,0 +1,899 @@
+{
+ "meta": {
+  "task": "task-37 ILOSTAT obs_status 原始标记核查与剔除敏感性",
+  "date": "2026-12-18 (Asia/Shanghai)",
+  "agent": "ilostat-stage2",
+  "inputs": "raw/INJ_FATL_SEX_MIG_NB_A.csv, raw/INJ_NFTL_SEX_MIG_NB_A.csv, raw/INJ_WORK_SEX_MIG_NB_A.csv, _src/cluster/paper-radar/_cache/INJ_FATL_SEX_MIG_RT_A.csv, _src/cluster/paper-radar/_cache/INJ_NFTL_SEX_MIG_RT_A.csv, analysis_dataset.csv, 模型结果.json（均只读）",
+  "output": "obs_status敏感性结果.json；未修改任何旧文件",
+  "obs_status_definition_note": "未另行查阅 ILOSTAT 元数据字典对 Unreliable / Break in series 的正式定义；仅按原始 obs_status.label 字面值与 note_indicator（如 Break in series: Methodology revised）记录，不推断 Unreliable 的统计含义。",
+  "raw_file_hashes": {
+   "INJ_FATL_SEX_MIG_NB_A": "87d29aeaf854be3d834106cb4242a276edcd27f2a312a02162651d2fe93a85be",
+   "INJ_NFTL_SEX_MIG_NB_A": "135427ee1ba7496ffca1b699b045e87ef38229681ec06bcc2c495aa22d010301",
+   "INJ_WORK_SEX_MIG_NB_A": "dd0fe43a35a8878e605cbc6f64a73609b4f023c7ee0479e22edfb40450b588ae",
+   "INJ_FATL_SEX_MIG_RT_A": "def510977e7ae6432161c9b7a6a2f8285bc4057fcb539f0d1bee5cd7d850d6c0",
+   "INJ_NFTL_SEX_MIG_RT_A": "20cd391ae0d0f892c9cb76938f97914cfe3d9cda54ac994f93ce51b1e66465e3"
+  },
+  "analysis_dataset_sha256": "1f47282fecbc65a98c29ec5824ec2160bb0f3c99342aa345cf70a9ee28a46d5d"
+ },
+ "file_inventory": {
+  "INJ_FATL_SEX_MIG_NB_A": {
+   "path": "论文流水线\\阶段2-ILOSTAT\\raw\\INJ_FATL_SEX_MIG_NB_A.csv",
+   "rows": 9176,
+   "columns": [
+    "ref_area.label",
+    "source.label",
+    "indicator.label",
+    "sex.label",
+    "classif1.label",
+    "time",
+    "obs_value",
+    "obs_status.label",
+    "note_indicator.label",
+    "note_source.label"
+   ],
+   "has_obs_status_column": true,
+   "obs_status_counts": {
+    "(blank)": 9169,
+    "Unreliable": 7
+   },
+   "n_flagged_rows": 7,
+   "n_flagged_rows_missing_value": 7,
+   "flagged_by_sex": {
+    "Female": 7
+   },
+   "flagged_by_classif1": {
+    "Migrant status: Total": 7
+   },
+   "flagged_by_status": {
+    "Unreliable": 7
+   },
+   "flagged_countries_years": [
+    [
+     "New Zealand",
+     1996
+    ],
+    [
+     "New Zealand",
+     1997
+    ],
+    [
+     "New Zealand",
+     1999
+    ],
+    [
+     "New Zealand",
+     2000
+    ],
+    [
+     "New Zealand",
+     2002
+    ],
+    [
+     "New Zealand",
+     2006
+    ],
+    [
+     "New Zealand",
+     2007
+    ]
+   ]
+  },
+  "INJ_NFTL_SEX_MIG_NB_A": {
+   "path": "论文流水线\\阶段2-ILOSTAT\\raw\\INJ_NFTL_SEX_MIG_NB_A.csv",
+   "rows": 10095,
+   "columns": [
+    "ref_area.label",
+    "source.label",
+    "indicator.label",
+    "sex.label",
+    "classif1.label",
+    "time",
+    "obs_value",
+    "obs_status.label",
+    "note_indicator.label",
+    "note_source.label"
+   ],
+   "has_obs_status_column": true,
+   "obs_status_counts": {
+    "(blank)": 10092,
+    "Break in series": 3
+   },
+   "n_flagged_rows": 3,
+   "n_flagged_rows_missing_value": 0,
+   "flagged_by_sex": {
+    "Total": 1,
+    "Male": 1,
+    "Female": 1
+   },
+   "flagged_by_classif1": {
+    "Migrant status: Total": 3
+   },
+   "flagged_by_status": {
+    "Break in series": 3
+   },
+   "flagged_countries_years": [
+    [
+     "Republic of Moldova",
+     2011
+    ]
+   ]
+  },
+  "INJ_WORK_SEX_MIG_NB_A": {
+   "path": "论文流水线\\阶段2-ILOSTAT\\raw\\INJ_WORK_SEX_MIG_NB_A.csv",
+   "rows": 4867,
+   "columns": [
+    "ref_area.label",
+    "source.label",
+    "indicator.label",
+    "sex.label",
+    "classif1.label",
+    "time",
+    "obs_value",
+    "note_indicator.label",
+    "note_source.label"
+   ],
+   "has_obs_status_column": false,
+   "n_flagged_rows": null,
+   "note": "文件无 obs_status.label 列，无法从该文件识别 obs_status 标记"
+  },
+  "INJ_FATL_SEX_MIG_RT_A": {
+   "path": "_src\\cluster\\paper-radar\\_cache\\INJ_FATL_SEX_MIG_RT_A.csv",
+   "rows": 5033,
+   "columns": [
+    "ref_area.label",
+    "source.label",
+    "indicator.label",
+    "sex.label",
+    "classif1.label",
+    "time",
+    "obs_value",
+    "obs_status.label",
+    "note_indicator.label",
+    "note_source.label"
+   ],
+   "has_obs_status_column": true,
+   "obs_status_counts": {
+    "(blank)": 5028,
+    "Unreliable": 5
+   },
+   "n_flagged_rows": 5,
+   "n_flagged_rows_missing_value": 5,
+   "flagged_by_sex": {
+    "Female": 5
+   },
+   "flagged_by_classif1": {
+    "Migrant status: Total": 5
+   },
+   "flagged_by_status": {
+    "Unreliable": 5
+   },
+   "flagged_countries_years": [
+    [
+     "United Kingdom of Great Britain and Northern Ireland",
+     1996
+    ],
+    [
+     "United Kingdom of Great Britain and Northern Ireland",
+     1997
+    ],
+    [
+     "United Kingdom of Great Britain and Northern Ireland",
+     1998
+    ],
+    [
+     "United Kingdom of Great Britain and Northern Ireland",
+     1999
+    ],
+    [
+     "United Kingdom of Great Britain and Northern Ireland",
+     2000
+    ]
+   ]
+  },
+  "INJ_NFTL_SEX_MIG_RT_A": {
+   "path": "_src\\cluster\\paper-radar\\_cache\\INJ_NFTL_SEX_MIG_RT_A.csv",
+   "rows": 4932,
+   "columns": [
+    "ref_area.label",
+    "source.label",
+    "indicator.label",
+    "sex.label",
+    "classif1.label",
+    "time",
+    "obs_value",
+    "note_indicator.label",
+    "note_source.label"
+   ],
+   "has_obs_status_column": false,
+   "n_flagged_rows": null,
+   "note": "文件无 obs_status.label 列，无法从该文件识别 obs_status 标记"
+  }
+ },
+ "analysis_dataset_obs_status_columns": {
+  "obs_status_fatal": {
+   "(blank)": 692
+  },
+  "obs_status_nonfatal": {
+   "(blank)": 692
+  },
+  "obs_status_fatal_note": "analysis_dataset 的 obs_status_fatal 取自 RT 致死率文件的 Male 行（注释字段按性别一致核验）；联合面板内全为空白。",
+  "obs_status_nonfatal_note": "RT 非致死率文件本身无 obs_status.label 列（9 列），故 analysis_dataset 的 obs_status_nonfatal 全空；NB 计数文件的 obs_status 在 task-24 构建时未并入 analysis_dataset。"
+ },
+ "flagged_rows_detail": [
+  {
+   "source_indicator": "INJ_FATL_SEX_MIG_NB_A",
+   "source_file": "论文流水线\\阶段2-ILOSTAT\\raw\\INJ_FATL_SEX_MIG_NB_A.csv",
+   "ref_area": "New Zealand",
+   "time": 2007,
+   "sex": "Female",
+   "classif1": "Migrant status: Total",
+   "indicator": "Cases of fatal occupational injury by sex and migrant status",
+   "obs_value": null,
+   "obs_status": "Unreliable",
+   "obs_value_missing": true,
+   "note_indicator": null,
+   "in_analysis_dataset_692": false,
+   "in_main_double_reported_513": false,
+   "in_paired_valid_503": false,
+   "rt_fatal_rows_same_country_year": 0,
+   "rt_nonfatal_rows_same_country_year": 0,
+   "rt_fatal_female_value_same_country_year": null,
+   "rt_nonfatal_rows_with_obs_status_column": false
+  },
+  {
+   "source_indicator": "INJ_FATL_SEX_MIG_NB_A",
+   "source_file": "论文流水线\\阶段2-ILOSTAT\\raw\\INJ_FATL_SEX_MIG_NB_A.csv",
+   "ref_area": "New Zealand",
+   "time": 2006,
+   "sex": "Female",
+   "classif1": "Migrant status: Total",
+   "indicator": "Cases of fatal occupational injury by sex and migrant status",
+   "obs_value": null,
+   "obs_status": "Unreliable",
+   "obs_value_missing": true,
+   "note_indicator": null,
+   "in_analysis_dataset_692": false,
+   "in_main_double_reported_513": false,
+   "in_paired_valid_503": false,
+   "rt_fatal_rows_same_country_year": 0,
+   "rt_nonfatal_rows_same_country_year": 0,
+   "rt_fatal_female_value_same_country_year": null,
+   "rt_nonfatal_rows_with_obs_status_column": false
+  },
+  {
+   "source_indicator": "INJ_FATL_SEX_MIG_NB_A",
+   "source_file": "论文流水线\\阶段2-ILOSTAT\\raw\\INJ_FATL_SEX_MIG_NB_A.csv",
+   "ref_area": "New Zealand",
+   "time": 2002,
+   "sex": "Female",
+   "classif1": "Migrant status: Total",
+   "indicator": "Cases of fatal occupational injury by sex and migrant status",
+   "obs_value": null,
+   "obs_status": "Unreliable",
+   "obs_value_missing": true,
+   "note_indicator": null,
+   "in_analysis_dataset_692": false,
+   "in_main_double_reported_513": false,
+   "in_paired_valid_503": false,
+   "rt_fatal_rows_same_country_year": 0,
+   "rt_nonfatal_rows_same_country_year": 0,
+   "rt_fatal_female_value_same_country_year": null,
+   "rt_nonfatal_rows_with_obs_status_column": false
+  },
+  {
+   "source_indicator": "INJ_FATL_SEX_MIG_NB_A",
+   "source_file": "论文流水线\\阶段2-ILOSTAT\\raw\\INJ_FATL_SEX_MIG_NB_A.csv",
+   "ref_area": "New Zealand",
+   "time": 2000,
+   "sex": "Female",
+   "classif1": "Migrant status: Total",
+   "indicator": "Cases of fatal occupational injury by sex and migrant status",
+   "obs_value": null,
+   "obs_status": "Unreliable",
+   "obs_value_missing": true,
+   "note_indicator": null,
+   "in_analysis_dataset_692": false,
+   "in_main_double_reported_513": false,
+   "in_paired_valid_503": false,
+   "rt_fatal_rows_same_country_year": 0,
+   "rt_nonfatal_rows_same_country_year": 0,
+   "rt_fatal_female_value_same_country_year": null,
+   "rt_nonfatal_rows_with_obs_status_column": false
+  },
+  {
+   "source_indicator": "INJ_FATL_SEX_MIG_NB_A",
+   "source_file": "论文流水线\\阶段2-ILOSTAT\\raw\\INJ_FATL_SEX_MIG_NB_A.csv",
+   "ref_area": "New Zealand",
+   "time": 1999,
+   "sex": "Female",
+   "classif1": "Migrant status: Total",
+   "indicator": "Cases of fatal occupational injury by sex and migrant status",
+   "obs_value": null,
+   "obs_status": "Unreliable",
+   "obs_value_missing": true,
+   "note_indicator": "Coverage of occupational injuries: Reported injuries",
+   "in_analysis_dataset_692": false,
+   "in_main_double_reported_513": false,
+   "in_paired_valid_503": false,
+   "rt_fatal_rows_same_country_year": 0,
+   "rt_nonfatal_rows_same_country_year": 0,
+   "rt_fatal_female_value_same_country_year": null,
+   "rt_nonfatal_rows_with_obs_status_column": false
+  },
+  {
+   "source_indicator": "INJ_FATL_SEX_MIG_NB_A",
+   "source_file": "论文流水线\\阶段2-ILOSTAT\\raw\\INJ_FATL_SEX_MIG_NB_A.csv",
+   "ref_area": "New Zealand",
+   "time": 1997,
+   "sex": "Female",
+   "classif1": "Migrant status: Total",
+   "indicator": "Cases of fatal occupational injury by sex and migrant status",
+   "obs_value": null,
+   "obs_status": "Unreliable",
+   "obs_value_missing": true,
+   "note_indicator": "Coverage of occupational injuries: Reported injuries",
+   "in_analysis_dataset_692": false,
+   "in_main_double_reported_513": false,
+   "in_paired_valid_503": false,
+   "rt_fatal_rows_same_country_year": 0,
+   "rt_nonfatal_rows_same_country_year": 0,
+   "rt_fatal_female_value_same_country_year": null,
+   "rt_nonfatal_rows_with_obs_status_column": false
+  },
+  {
+   "source_indicator": "INJ_FATL_SEX_MIG_NB_A",
+   "source_file": "论文流水线\\阶段2-ILOSTAT\\raw\\INJ_FATL_SEX_MIG_NB_A.csv",
+   "ref_area": "New Zealand",
+   "time": 1996,
+   "sex": "Female",
+   "classif1": "Migrant status: Total",
+   "indicator": "Cases of fatal occupational injury by sex and migrant status",
+   "obs_value": null,
+   "obs_status": "Unreliable",
+   "obs_value_missing": true,
+   "note_indicator": "Coverage of occupational injuries: Reported injuries",
+   "in_analysis_dataset_692": false,
+   "in_main_double_reported_513": false,
+   "in_paired_valid_503": false,
+   "rt_fatal_rows_same_country_year": 0,
+   "rt_nonfatal_rows_same_country_year": 0,
+   "rt_fatal_female_value_same_country_year": null,
+   "rt_nonfatal_rows_with_obs_status_column": false
+  },
+  {
+   "source_indicator": "INJ_NFTL_SEX_MIG_NB_A",
+   "source_file": "论文流水线\\阶段2-ILOSTAT\\raw\\INJ_NFTL_SEX_MIG_NB_A.csv",
+   "ref_area": "Republic of Moldova",
+   "time": 2011,
+   "sex": "Total",
+   "classif1": "Migrant status: Total",
+   "indicator": "Cases of non-fatal occupational injury by sex and migrant status",
+   "obs_value": 425.0,
+   "obs_status": "Break in series",
+   "obs_value_missing": false,
+   "note_indicator": "Coverage of occupational injuries: Reported injuries | Type of cases of occupational injuries: Cases of occupational injury | Minimum period of absence from work: No minimum period of absence | Break in series: Methodology revised",
+   "in_analysis_dataset_692": false,
+   "in_main_double_reported_513": false,
+   "in_paired_valid_503": false,
+   "rt_fatal_rows_same_country_year": 0,
+   "rt_nonfatal_rows_same_country_year": 0,
+   "rt_fatal_female_value_same_country_year": null,
+   "rt_nonfatal_rows_with_obs_status_column": false
+  },
+  {
+   "source_indicator": "INJ_NFTL_SEX_MIG_NB_A",
+   "source_file": "论文流水线\\阶段2-ILOSTAT\\raw\\INJ_NFTL_SEX_MIG_NB_A.csv",
+   "ref_area": "Republic of Moldova",
+   "time": 2011,
+   "sex": "Male",
+   "classif1": "Migrant status: Total",
+   "indicator": "Cases of non-fatal occupational injury by sex and migrant status",
+   "obs_value": 317.0,
+   "obs_status": "Break in series",
+   "obs_value_missing": false,
+   "note_indicator": "Coverage of occupational injuries: Reported injuries | Type of cases of occupational injuries: Cases of occupational injury | Minimum period of absence from work: No minimum period of absence | Break in series: Methodology revised",
+   "in_analysis_dataset_692": false,
+   "in_main_double_reported_513": false,
+   "in_paired_valid_503": false,
+   "rt_fatal_rows_same_country_year": 0,
+   "rt_nonfatal_rows_same_country_year": 0,
+   "rt_fatal_female_value_same_country_year": null,
+   "rt_nonfatal_rows_with_obs_status_column": false
+  },
+  {
+   "source_indicator": "INJ_NFTL_SEX_MIG_NB_A",
+   "source_file": "论文流水线\\阶段2-ILOSTAT\\raw\\INJ_NFTL_SEX_MIG_NB_A.csv",
+   "ref_area": "Republic of Moldova",
+   "time": 2011,
+   "sex": "Female",
+   "classif1": "Migrant status: Total",
+   "indicator": "Cases of non-fatal occupational injury by sex and migrant status",
+   "obs_value": 108.0,
+   "obs_status": "Break in series",
+   "obs_value_missing": false,
+   "note_indicator": "Coverage of occupational injuries: Reported injuries | Type of cases of occupational injuries: Cases of occupational injury | Minimum period of absence from work: No minimum period of absence | Break in series: Methodology revised",
+   "in_analysis_dataset_692": false,
+   "in_main_double_reported_513": false,
+   "in_paired_valid_503": false,
+   "rt_fatal_rows_same_country_year": 0,
+   "rt_nonfatal_rows_same_country_year": 0,
+   "rt_fatal_female_value_same_country_year": null,
+   "rt_nonfatal_rows_with_obs_status_column": false
+  },
+  {
+   "source_indicator": "INJ_FATL_SEX_MIG_RT_A",
+   "source_file": "_src\\cluster\\paper-radar\\_cache\\INJ_FATL_SEX_MIG_RT_A.csv",
+   "ref_area": "United Kingdom of Great Britain and Northern Ireland",
+   "time": 2000,
+   "sex": "Female",
+   "classif1": "Migrant status: Total",
+   "indicator": "Fatal occupational injuries per 100'000 workers by sex and migrant status",
+   "obs_value": null,
+   "obs_status": "Unreliable",
+   "obs_value_missing": true,
+   "note_indicator": "Coverage of occupational injuries: Reported injuries | Type of rate: Incidence rate (per 100'000 employees)",
+   "in_analysis_dataset_692": false,
+   "in_main_double_reported_513": false,
+   "in_paired_valid_503": false,
+   "rt_fatal_rows_same_country_year": 3,
+   "rt_nonfatal_rows_same_country_year": 3,
+   "rt_fatal_female_value_same_country_year": null,
+   "rt_nonfatal_rows_with_obs_status_column": false
+  },
+  {
+   "source_indicator": "INJ_FATL_SEX_MIG_RT_A",
+   "source_file": "_src\\cluster\\paper-radar\\_cache\\INJ_FATL_SEX_MIG_RT_A.csv",
+   "ref_area": "United Kingdom of Great Britain and Northern Ireland",
+   "time": 1999,
+   "sex": "Female",
+   "classif1": "Migrant status: Total",
+   "indicator": "Fatal occupational injuries per 100'000 workers by sex and migrant status",
+   "obs_value": null,
+   "obs_status": "Unreliable",
+   "obs_value_missing": true,
+   "note_indicator": "Coverage of occupational injuries: Reported injuries | Type of rate: Incidence rate (per 100'000 employees)",
+   "in_analysis_dataset_692": false,
+   "in_main_double_reported_513": false,
+   "in_paired_valid_503": false,
+   "rt_fatal_rows_same_country_year": 3,
+   "rt_nonfatal_rows_same_country_year": 3,
+   "rt_fatal_female_value_same_country_year": null,
+   "rt_nonfatal_rows_with_obs_status_column": false
+  },
+  {
+   "source_indicator": "INJ_FATL_SEX_MIG_RT_A",
+   "source_file": "_src\\cluster\\paper-radar\\_cache\\INJ_FATL_SEX_MIG_RT_A.csv",
+   "ref_area": "United Kingdom of Great Britain and Northern Ireland",
+   "time": 1998,
+   "sex": "Female",
+   "classif1": "Migrant status: Total",
+   "indicator": "Fatal occupational injuries per 100'000 workers by sex and migrant status",
+   "obs_value": null,
+   "obs_status": "Unreliable",
+   "obs_value_missing": true,
+   "note_indicator": "Coverage of occupational injuries: Reported injuries | Type of rate: Incidence rate (per 100'000 employees)",
+   "in_analysis_dataset_692": false,
+   "in_main_double_reported_513": false,
+   "in_paired_valid_503": false,
+   "rt_fatal_rows_same_country_year": 3,
+   "rt_nonfatal_rows_same_country_year": 3,
+   "rt_fatal_female_value_same_country_year": null,
+   "rt_nonfatal_rows_with_obs_status_column": false
+  },
+  {
+   "source_indicator": "INJ_FATL_SEX_MIG_RT_A",
+   "source_file": "_src\\cluster\\paper-radar\\_cache\\INJ_FATL_SEX_MIG_RT_A.csv",
+   "ref_area": "United Kingdom of Great Britain and Northern Ireland",
+   "time": 1997,
+   "sex": "Female",
+   "classif1": "Migrant status: Total",
+   "indicator": "Fatal occupational injuries per 100'000 workers by sex and migrant status",
+   "obs_value": null,
+   "obs_status": "Unreliable",
+   "obs_value_missing": true,
+   "note_indicator": "Coverage of occupational injuries: Reported injuries | Type of rate: Incidence rate (per 100'000 employees)",
+   "in_analysis_dataset_692": false,
+   "in_main_double_reported_513": false,
+   "in_paired_valid_503": false,
+   "rt_fatal_rows_same_country_year": 3,
+   "rt_nonfatal_rows_same_country_year": 3,
+   "rt_fatal_female_value_same_country_year": null,
+   "rt_nonfatal_rows_with_obs_status_column": false
+  },
+  {
+   "source_indicator": "INJ_FATL_SEX_MIG_RT_A",
+   "source_file": "_src\\cluster\\paper-radar\\_cache\\INJ_FATL_SEX_MIG_RT_A.csv",
+   "ref_area": "United Kingdom of Great Britain and Northern Ireland",
+   "time": 1996,
+   "sex": "Female",
+   "classif1": "Migrant status: Total",
+   "indicator": "Fatal occupational injuries per 100'000 workers by sex and migrant status",
+   "obs_value": null,
+   "obs_status": "Unreliable",
+   "obs_value_missing": true,
+   "note_indicator": "Coverage of occupational injuries: Reported injuries | Type of rate: Incidence rate (per 100'000 employees)",
+   "in_analysis_dataset_692": false,
+   "in_main_double_reported_513": false,
+   "in_paired_valid_503": false,
+   "rt_fatal_rows_same_country_year": 3,
+   "rt_nonfatal_rows_same_country_year": 3,
+   "rt_fatal_female_value_same_country_year": null,
+   "rt_nonfatal_rows_with_obs_status_column": false
+  }
+ ],
+ "flagged_groups": [
+  {
+   "source_indicator": "INJ_FATL_SEX_MIG_NB_A",
+   "ref_area": "New Zealand",
+   "sex": "Female",
+   "classif1": "Migrant status: Total",
+   "obs_status": "Unreliable",
+   "years": [
+    1996,
+    1997,
+    1999,
+    2000,
+    2002,
+    2006,
+    2007
+   ],
+   "n_rows": 7,
+   "obs_values": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "in_analysis_dataset_692": 0,
+   "in_main_513": 0,
+   "in_paired_503": 0,
+   "rt_fatal_rows_same_country_year_max": 0,
+   "rt_nonfatal_rows_same_country_year_max": 0
+  },
+  {
+   "source_indicator": "INJ_FATL_SEX_MIG_RT_A",
+   "ref_area": "United Kingdom of Great Britain and Northern Ireland",
+   "sex": "Female",
+   "classif1": "Migrant status: Total",
+   "obs_status": "Unreliable",
+   "years": [
+    1996,
+    1997,
+    1998,
+    1999,
+    2000
+   ],
+   "n_rows": 5,
+   "obs_values": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "in_analysis_dataset_692": 0,
+   "in_main_513": 0,
+   "in_paired_503": 0,
+   "rt_fatal_rows_same_country_year_max": 3,
+   "rt_nonfatal_rows_same_country_year_max": 3
+  },
+  {
+   "source_indicator": "INJ_NFTL_SEX_MIG_NB_A",
+   "ref_area": "Republic of Moldova",
+   "sex": "Female",
+   "classif1": "Migrant status: Total",
+   "obs_status": "Break in series",
+   "years": [
+    2011
+   ],
+   "n_rows": 1,
+   "obs_values": [
+    108.0
+   ],
+   "in_analysis_dataset_692": 0,
+   "in_main_513": 0,
+   "in_paired_503": 0,
+   "rt_fatal_rows_same_country_year_max": 0,
+   "rt_nonfatal_rows_same_country_year_max": 0
+  },
+  {
+   "source_indicator": "INJ_NFTL_SEX_MIG_NB_A",
+   "ref_area": "Republic of Moldova",
+   "sex": "Male",
+   "classif1": "Migrant status: Total",
+   "obs_status": "Break in series",
+   "years": [
+    2011
+   ],
+   "n_rows": 1,
+   "obs_values": [
+    317.0
+   ],
+   "in_analysis_dataset_692": 0,
+   "in_main_513": 0,
+   "in_paired_503": 0,
+   "rt_fatal_rows_same_country_year_max": 0,
+   "rt_nonfatal_rows_same_country_year_max": 0
+  },
+  {
+   "source_indicator": "INJ_NFTL_SEX_MIG_NB_A",
+   "ref_area": "Republic of Moldova",
+   "sex": "Total",
+   "classif1": "Migrant status: Total",
+   "obs_status": "Break in series",
+   "years": [
+    2011
+   ],
+   "n_rows": 1,
+   "obs_values": [
+    425.0
+   ],
+   "in_analysis_dataset_692": 0,
+   "in_main_513": 0,
+   "in_paired_503": 0,
+   "rt_fatal_rows_same_country_year_max": 0,
+   "rt_nonfatal_rows_same_country_year_max": 0
+  }
+ ],
+ "sample_matching_and_exclusion": {
+  "flagged_keys_in_analysis_dataset_692": [],
+  "n_flagged_rows_total": 15,
+  "n_flagged_rows_in_analysis_dataset_692": 0,
+  "n_flagged_rows_in_main_513": 0,
+  "n_flagged_rows_in_paired_503": 0,
+  "n_flagged_country_years_in_analysis_dataset_692": 0,
+  "n_flagged_country_years_in_main_513": 0,
+  "n_flagged_country_years_in_paired_503": 0
+ },
+ "sensitivity": {
+  "exclusion_rule": "保守：排除任一被 obs_status 标记（Unreliable 或 Break in series）的原始行所对应的国家—年；若只有单一性别被标记且该国家—年仍在样本，则同时报告整国家—年排除与仅对该性别/结局的排除敏感性。本次被标记国家—年均不在分析面板，两种排除集合均为空，结果与主分析完全一致。",
+  "excluded_country_years": [],
+  "n_rows_before": 692,
+  "n_rows_after": 692,
+  "n_main_513_before": 513,
+  "n_main_513_after": 513,
+  "H1_after_exclusion": {
+   "n_pairs": 503,
+   "n_countries": 50,
+   "mean_log_ror": 1.7084054343733508,
+   "se_cr1": 0.07854860915516276,
+   "t": 21.749658622199327,
+   "df": 49,
+   "p": 7.962630789408128e-27,
+   "p_sci": "7.963e-27",
+   "ci_log_low": 1.5505560945041927,
+   "ci_log_high": 1.8662547742425089,
+   "geometric_mean_ror": 5.520152211044125,
+   "ci_exp_low": 4.714090933891108,
+   "ci_exp_high": 6.464041712479877,
+   "median_ror": 5.650754816647669,
+   "q1_ror": 3.6862362132352944,
+   "q3_ror": 8.617191587273892,
+   "n_ror_gt_1": 491,
+   "pct_ror_gt_1": 97.61431411530815
+  },
+  "A1_after_exclusion": {
+   "model": "A1",
+   "n_rows": 1006,
+   "n_country_years": 503,
+   "n_countries": 50,
+   "terms": {
+    "fatal": {
+     "beta": 1.7084054343733526,
+     "se_cr1": 0.08062084448986817,
+     "t": 21.190616957479925,
+     "df": 49,
+     "p": 2.5291454365343935e-26,
+     "p_sci": "2.529e-26",
+     "ci_low": 1.5463917816900663,
+     "ci_high": 1.8704190870566388,
+     "exp_beta": 5.520152211044135,
+     "pct_change": 452.01522110441346,
+     "ci_exp_low": 4.694500802635639,
+     "ci_exp_high": 6.491016130189491
+    },
+    "year_c": {
+     "beta": -0.010113499332562796,
+     "se_cr1": 0.004756150452520582,
+     "t": -2.1264044175059724,
+     "df": 49,
+     "p": 0.03853157174656195,
+     "p_sci": "3.853e-02",
+     "ci_low": -0.019671341506009184,
+     "ci_high": -0.0005556571591164086,
+     "exp_beta": 0.9899374701305521,
+     "pct_change": -1.006252986944789,
+     "ci_exp_low": 0.9805208768711049,
+     "ci_exp_high": 0.9994444971897332
+    }
+   }
+  },
+  "A2_after_exclusion": {
+   "model": "A2",
+   "n_rows": 1006,
+   "n_country_years": 503,
+   "n_countries": 50,
+   "terms": {
+    "fatal": {
+     "beta": 1.6864990763594607,
+     "se_cr1": 0.07983782578002056,
+     "t": 21.12406068028856,
+     "df": 49,
+     "p": 2.9069755161066895e-26,
+     "p_sci": "2.907e-26",
+     "ci_low": 1.526058958685693,
+     "ci_high": 1.8469391940332285,
+     "exp_beta": 5.4005406901291035,
+     "pct_change": 440.05406901291036,
+     "ci_exp_low": 4.600012213893176,
+     "ci_exp_high": 6.340383109777855
+    },
+    "year_c": {
+     "beta": -0.017213304797111972,
+     "se_cr1": 0.005224961592932071,
+     "t": -3.2944366175622837,
+     "df": 49,
+     "p": 0.0018367819079884219,
+     "p_sci": "1.837e-03",
+     "ci_low": -0.027713258229219606,
+     "ci_high": -0.006713351365004339,
+     "exp_beta": 0.9829339977351326,
+     "pct_change": -1.706600226486743,
+     "ci_exp_low": 0.9726672311425465,
+     "ci_exp_high": 0.9933091328353558
+    },
+    "fatal_x_year_c": {
+     "beta": 0.014199610929098376,
+     "se_cr1": 0.005320656831048149,
+     "t": 2.6687703003580308,
+     "df": 49,
+     "p": 0.010294424332912716,
+     "p_sci": "1.029e-02",
+     "ci_low": 0.0035073507161614854,
+     "ci_high": 0.02489187114203527,
+     "exp_beta": 1.0143009042785573,
+     "pct_change": 1.4300904278557347,
+     "ci_exp_low": 1.0035135086679454,
+     "ci_exp_high": 1.0252042603650917
+    }
+   }
+  },
+  "vs_task25_baseline": {
+   "H1": {
+    "geometric_mean_ror_after": 5.520152211044125,
+    "geometric_mean_ror_before": 5.520152211044125,
+    "delta_geometric_mean_ror": 0.0,
+    "n_pairs_after": 503,
+    "n_pairs_before": 503,
+    "n_countries_after": 50,
+    "n_countries_before": 50
+   },
+   "A1_fatal": {
+    "beta_after_minus_baseline": 1.1102230246251565e-14,
+    "se_after_minus_baseline": -5.273559366969494e-16
+   },
+   "A1_year": {
+    "beta_after_minus_baseline": 6.3265365168874155e-15,
+    "se_after_minus_baseline": 2.246466901389965e-16
+   },
+   "A2_fatal": {
+    "beta_after_minus_baseline": -1.6209256159527285e-14,
+    "se_after_minus_baseline": -9.853229343548264e-16
+   },
+   "A2_year": {
+    "beta_after_minus_baseline": 3.8163916471489756e-16,
+    "se_after_minus_baseline": 8.500145032286355e-17
+   },
+   "A2_interaction": {
+    "beta_after_minus_baseline": -4.0592529337857286e-16,
+    "se_after_minus_baseline": 6.071532165918825e-18
+   }
+  }
+ },
+ "task25_baseline": {
+  "H1_main": {
+   "n_pairs": 503,
+   "n_countries": 50,
+   "mean_log_ror": 1.7084054343733508,
+   "se_cluster_cr1": 0.07854860915516276,
+   "t": 21.749658622199327,
+   "df": 49,
+   "p": 7.962630789408128e-27,
+   "p_sci": "7.963e-27",
+   "ci_low": 1.5505560945041927,
+   "ci_high": 1.8662547742425089,
+   "geometric_mean_ror": 5.520152211044125,
+   "geometric_mean_ror_ci_low": 4.714090933891108,
+   "geometric_mean_ror_ci_high": 6.464041712479877,
+   "median_ror": 5.650754816647669,
+   "pct_fatal_gt_nonfatal": 97.61431411530815
+  },
+  "A1": {
+   "fatal": {
+    "beta": 1.7084054343733415,
+    "se_cluster": 0.0806208444898687,
+    "t": 21.19061695747965,
+    "df": 49,
+    "p": 2.5291454365358408e-26,
+    "p_sci": "2.529e-26",
+    "ci_low": 1.546391781690054,
+    "ci_high": 1.8704190870566288,
+    "exp_beta": 5.520152211044073,
+    "pct_change": 452.0152211044073,
+    "exp_ci_low": 4.694500802635583,
+    "exp_ci_high": 6.4910161301894265
+   },
+   "year_c": {
+    "beta": -0.010113499332569123,
+    "se_cluster": 0.004756150452520358,
+    "t": -2.1264044175074033,
+    "df": 49,
+    "p": 0.03853157174643691,
+    "p_sci": "3.853e-02",
+    "ci_low": -0.019671341506015058,
+    "ci_high": -0.0005556571591231862,
+    "exp_beta": 0.9899374701305458,
+    "pct_change": -1.0062529869454218,
+    "exp_ci_low": 0.9805208768710991,
+    "exp_ci_high": 0.9994444971897264
+   }
+  },
+  "A2": {
+   "fatal": {
+    "beta": 1.686499076359477,
+    "se_cluster": 0.07983782578002155,
+    "t": 21.1240606802885,
+    "df": 49,
+    "p": 2.906975516107055e-26,
+    "p_sci": "2.907e-26",
+    "ci_low": 1.5260589586857072,
+    "ci_high": 1.8469391940332467,
+    "exp_beta": 5.400540690129191,
+    "pct_change": 440.05406901291906,
+    "exp_ci_low": 4.600012213893241,
+    "exp_ci_high": 6.340383109777971
+   },
+   "year_c": {
+    "beta": -0.017213304797112354,
+    "se_cluster": 0.005224961592931986,
+    "t": -3.2944366175624102,
+    "df": 49,
+    "p": 0.0018367819079877499,
+    "p_sci": "1.837e-03",
+    "ci_low": -0.027713258229219818,
+    "ci_high": -0.00671335136500489,
+    "exp_beta": 0.9829339977351321,
+    "pct_change": -1.7066002264867874,
+    "exp_ci_low": 0.9726672311425464,
+    "exp_ci_high": 0.9933091328353553
+   },
+   "fatal:year_c": {
+    "beta": 0.014199610929098782,
+    "se_cluster": 0.005320656831048143,
+    "t": 2.6687703003581102,
+    "df": 49,
+    "p": 0.010294424332910597,
+    "p_sci": "1.029e-02",
+    "ci_low": 0.0035073507161619034,
+    "ci_high": 0.02489187114203566,
+    "exp_beta": 1.0143009042785578,
+    "pct_change": 1.4300904278557791,
+    "exp_ci_low": 1.0035135086679459,
+    "exp_ci_high": 1.0252042603650922
+   }
+  }
+ },
+ "conclusion": {
+  "flagged_rows_total": 15,
+  "flagged_rows_in_base_692": 0,
+  "flagged_rows_in_main_513": 0,
+  "flagged_rows_in_paired_503": 0,
+  "exclusion_set_empty": true,
+  "main_results_change": "无：剔除敏感性样本与主分析完全相同（n=503/50），H1、A1、A2 系数与 CI 变化均为 0",
+  "need_rerun_main_results": false,
+  "limitations_sentence_suggestion": "原始文件 obs_status 标记共 15 行（致死计数 New Zealand 女性 7 行 Unreliable、致死率 United Kingdom 女性 5 行 Unreliable、非致死计数 Republic of Moldova 2011 3 行 Break in series），均因原始值为缺失或同年 RT 率未发布而未进入 692 联合面板，故 0 行进入主口径 513 或配对 503，主分析不受影响；analysis_dataset 的 obs_status 两列仅继承率文件入样行（均为空），未并入 NB 计数文件的 obs_status，后续可保留该列以便审计。"
+ }
+}
